@@ -1,0 +1,105 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WhatsApp Cloud API — Envío</title>
+
+    <link rel="stylesheet" href="{% static 'whatsapp/sender.css' %}" />
+    <script defer src="{% static 'whatsapp/sender.js' %}"></script>
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1 class="title">Enviar mensaje (WhatsApp Cloud API)</h1>
+        <p class="subtitle">UI simple sin Django forms (fetch JSON).</p>
+      </header>
+
+      <section class="card">
+        <div class="tabs" role="tablist" aria-label="Tipo de envío">
+          <button id="tabText" class="tab tab--active" type="button" data-mode="text" role="tab" aria-selected="true">
+            Texto
+          </button>
+          <button id="tabImage" class="tab" type="button" data-mode="image" role="tab" aria-selected="false">
+            Imagen
+          </button>
+          <button id="tabPdf" class="tab" type="button" data-mode="pdf" role="tab" aria-selected="false">
+            PDF
+          </button>
+        </div>
+
+        <div class="field">
+          <label for="to" class="label">Número destino</label>
+          <input
+            id="to"
+            name="to"
+            class="input"
+            placeholder="Ej: 59177910962"
+            inputmode="numeric"
+            autocomplete="tel"
+          />
+          <p class="hint">Usa el formato internacional sin <strong>+</strong>.</p>
+        </div>
+
+        <div id="panelText" class="panel panel--active" role="tabpanel" aria-labelledby="tabText">
+          <div class="field">
+            <label for="body" class="label">Mensaje</label>
+            <textarea
+              id="body"
+              name="body"
+              class="textarea"
+              rows="4"
+              placeholder="Hola desde Python y Django"
+            ></textarea>
+          </div>
+        </div>
+
+        <div id="panelImage" class="panel" role="tabpanel" aria-labelledby="tabImage">
+          <div class="field">
+            <label for="imageFile" class="label">Imagen</label>
+            <input id="imageFile" class="input" type="file" accept="image/*" />
+            <p class="hint">Selecciona un archivo .jpg/.png u otra imagen.</p>
+          </div>
+          <div class="field">
+            <label for="imageCaption" class="label">Caption (opcional)</label>
+            <input id="imageCaption" class="input" type="text" placeholder="Texto opcional para la imagen" />
+          </div>
+        </div>
+
+        <div id="panelPdf" class="panel" role="tabpanel" aria-labelledby="tabPdf">
+          <div class="field">
+            <label for="pdfFile" class="label">PDF</label>
+            <input id="pdfFile" class="input" type="file" accept="application/pdf" />
+            <p class="hint">Selecciona un archivo .pdf.</p>
+          </div>
+          <div class="field">
+            <label for="pdfCaption" class="label">Caption (opcional)</label>
+            <input id="pdfCaption" class="input" type="text" placeholder="Texto opcional para el PDF" />
+          </div>
+          <div class="field">
+            <label for="pdfFilename" class="label">Nombre del archivo (opcional)</label>
+            <input id="pdfFilename" class="input" type="text" placeholder="Ej: catalogo.pdf" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="sendBtn" class="button" type="button">Enviar</button>
+          <span id="status" class="status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="sectionTitle">Respuesta</h2>
+        <pre id="result" class="result">(sin enviar aún)</pre>
+      </section>
+
+      <footer class="footer">
+        <p>
+          Configuración del servidor: define <code>WHATSAPP_ACCESS_TOKEN</code> y
+          <code>WHATSAPP_PHONE_NUMBER_ID</code> en <code>.env</code>.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
